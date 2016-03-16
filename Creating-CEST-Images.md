@@ -4,7 +4,7 @@ This first step is done through Matlab and will be completed before running the 
 
 The data collected on the 7T is collected in two slices - one in the sagittal and one in the axial direction. The sagittal slice is used to initially process the mOFC ROI and the axial slice is initially used to process the EP ROIs (entorhinal and temporal pole). Therefore, the following steps will be done twice: once for the sagittal slice and once for the axial slice. 
 
-# Let's begin
+# Getting Started
 
 Once Matlab has been opened, there are several paths that will need to be added before processing the data. The following four paths will be added by typing addpath into the Matlab command line followed by the path to the directory that needs to be added. 
 
