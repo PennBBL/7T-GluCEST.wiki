@@ -1,6 +1,6 @@
 # Motivation: 
 
-This wiki details the processing script for the GluCEST data. 
+This wiki details the processing script for the GluCEST data. The script is located: /import/monstrum/ONM/scripts/7T/glucest_script.sh
 
 Subject 7T data is located in /import/monstrum/ONM/7T/subjects/bblid_scanid
 Subject 3T data is located in /import/monsturm/ONM/subjects/bblid_scanid
@@ -41,4 +41,16 @@ Thresholding of B0MAP for EP and mOFC slices under 2 conditions
     dicom2nifti.sh -uF -r Y [OUTPUT EP nifti] [INPUT EP dicoms]
     dicom2nifti.sh -u -r Y [OUTPUT mOFC nifti] [INPUT mOFC dicoms]
 
-3. Both B0MAPs get thresholded under 2 conditions (-1 to 1 and -.3 to .3) and then binarized 
+3. Both B0MAPs get thresholded under 2 conditions (-1 to 1 and -.3 to .3) and then binarized; this is done in 3 steps
+    fslmaths [INPUT original nifti] -thr -1 -utrh 1 [OUTPUT threshold nifti]
+    fslmaths [INPUT threshold nifti from above] -add 1.01 [OUTPUT temp nifti]
+    fslmaths [INPUT temp nifti] -bin [OUTPUT binarized nifti]
+
+In the first step, -1 and 1 change to -.3 and .3 for the second condition
+
+4. Stats were then run for volume for both thresholded versions
+
+Thresholding of B1MAPs for EP and mOFC under 2 conditions
+1. This is done in the same way as above for the B0MAP, but the thresholds are 0.3-1.3 and 0.5-1.3
+2. Stats are also calculated for volume
+
