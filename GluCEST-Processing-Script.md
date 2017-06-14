@@ -31,8 +31,8 @@ Extracting entorhinal, temporal pole, mOFC ROIs and axial and sagittal structura
     extract_slice.sh -MultiLabel [MPRAGE INPUT] [CEST NIFTI] [OUTPUT EXTRACTED STRUCTURAL SLICE] 
 
 2. FSLSTATS to find mean, standard deviation, vowels, volume of the extracted ROIs
-
-    fslstats [CEST NIFTI] -k [CEST ROI] -M -S -V 
+    
+     fslstats [CEST NIFTI] -k [CEST ROI] -M -S -V
 
 Thresholding of B0MAP for EP and mOFC slices under 2 conditions 
 1. B0MAPs are found the same way as the CEST dicoms in order to correctly match the EP and mOFC with the correct slice collected
