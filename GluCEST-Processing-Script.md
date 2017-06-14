@@ -54,3 +54,15 @@ Thresholding of B1MAPs for EP and mOFC under 2 conditions
 1. This is done in the same way as above for the B0MAP, but the thresholds are 0.3-1.3 and 0.5-1.3
 2. Stats are also calculated for volume
 
+A binary ROI mask for entorhinal, temporal pole, and mOFC was created for quantification and to measure its size 
+
+### Extracting all right hemisphere and left hemisphere ROIs
+
+Unlike the entorhinal, temporal pole, and mOFC ROIs from previous steps, ROIs located in the subjects folder under 7T_ROIs/all_fs_ROIs will not have been created via inscribe and are therefore not registered from 3T data, so this will be the first step 
+
+ * Register 3T to 7T space
+    antsRegistrationSyNQuick.sh -d 3 -f [INPUT 7T MPRAGE] -m [INPUT 3T bet corrected MPRAGE] -o [OUTPUT bblid_Reg3T_2_7T]
+ * Register 3T ROIs to 3T_2_7T space
+    antsApplyTransforms -d 3 -n MultiLabel -i [INPUT all_fs_ROI] -o [OUTPUT registered ROI] -r [INPUT 7T MPRAGE] -t [INPUT 3T_2_7T0GenericAffine.mat]
+ * Once the registered ROIs were created, they could be extracted from the CEST map in the same way as the original ROIs, using extract_slice.sh 
+     
